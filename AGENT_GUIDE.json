@@ -1,0 +1,54 @@
+{
+  "project": "Cave Discovery",
+  "tech_stack": {
+    "framework": "React 19 (Vite)",
+    "language": "TypeScript",
+    "styling": "TailwindCSS v4",
+    "state_management": "Zustand",
+    "animation": "Motion (framer-motion)",
+    "rendering": "Canvas API for Fog of War"
+  },
+  "world_config": {
+    "dimensions": {
+      "width": 8000,
+      "height": 4000
+    },
+    "collision": {
+      "type": "Pixel-based mask",
+      "asset": "public/map-mask.png",
+      "logic": "Sliding AABB with independent X/Y checks"
+    },
+    "viewport": {
+      "width": 800,
+      "height": 600,
+      "camera": "Player-centered fixed"
+    }
+  },
+  "key_mechanics": {
+    "lighting": {
+      "engine": "src/components/game/FogOfWar.tsx",
+      "flashlight": "8-way directional beam (180px), depends on 'flashlight' item",
+      "torches": "Dynamic pulsing (40%-100% size) at fixed world coordinates",
+      "ambient": "60px radial gradient around player"
+    },
+    "interaction": {
+      "distance": 50,
+      "states": "TopView <-> FirstPersonView",
+      "objects": ["Wooden Crate (item: flashlight)", "Ancient Relic (final objective)"]
+    },
+    "controls": {
+      "keyboard": "8-way WASD",
+      "mouse": "Right-click auto-pathing (direct vector)",
+      "logic_hook": "src/hooks/useControls.ts"
+    }
+  },
+  "assets": {
+    "map_background": "public/cave-map.png",
+    "collision_mask": "public/map-mask.png"
+  },
+  "critical_notes": [
+    "Flashlight beam and indicator are only shown if inventory contains 'flashlight'.",
+    "Collision detection uses red channel threshold > 165 in CollisionManager.ts.",
+    "Camera layer transition is disabled to prevent lighting lag/jitter."
+  ]
+}
